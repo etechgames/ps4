@@ -1,0 +1,83 @@
+
+/* E-TECH GAME — test2 visual theme adaptation (UI only)
+   This stylesheet changes presentation only; it does not replace scripts or exploit logic. */
+:root{
+  color-scheme:dark;
+  --t2-bg:#080b12; --t2-panel:#111722; --t2-panel2:#151e2c;
+  --t2-line:rgba(255,255,255,.10); --t2-muted:#8e9aab;
+  --t2-white:#f5f7fb; --t2-blue:#1688ff; --t2-blue2:#63b5ff;
+}
+html,body{background:radial-gradient(ellipse at 50% -15%,#17345a 0%,#0b1422 38%,#070a10 75%) !important;color:var(--t2-white)!important}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important}
+.mainContainer{background:transparent!important}
+#initial-screen,#exploit-main-screen{background:transparent!important;color:var(--t2-white)!important}
+#initial-screen{position:relative}
+#etech-branding .etech-brand-title{letter-spacing:2.5px!important;text-shadow:0 4px 24px rgba(22,136,255,.22)!important}
+#etech-branding img{filter:drop-shadow(0 0 16px rgba(22,136,255,.18))}
+#ps-logo-container{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018))!important;border:1px solid var(--t2-line)!important;box-shadow:0 18px 55px rgba(0,0,0,.24),0 0 28px rgba(0,113,220,.08)!important}
+#ps-logo{filter:drop-shadow(0 0 16px rgba(22,136,255,.3))}
+#initial-screen button:not(#pslogo),#exploit-main-screen button,
+#header2 button,.settings-btn,.about-btn,.theme-btn,#updateCache{
+  border-radius:10px!important;transition:background .18s,border-color .18s,transform .18s!important
+}
+#initial-screen header button,#header2 button,.settings-btn,.about-btn,.theme-btn,#updateCache{
+  background:rgba(255,255,255,.055)!important;border:1px solid var(--t2-line)!important;color:#dce8f6!important
+}
+#initial-screen header button:hover,#header2 button:hover,#updateCache:hover{
+  background:rgba(22,136,255,.16)!important;border-color:rgba(70,160,255,.48)!important
+}
+#exploit-main-screen{padding:22px!important}
+#exploitContainer{gap:16px!important;padding:clamp(12px,2vw,24px)!important}
+#exploit-status-panel,#payloadsSection,#choosejb-initial,
+#initial-screen .bg-gray-800,#exploit-main-screen .bg-gray-800{
+  background:linear-gradient(145deg,rgba(21,30,44,.96),rgba(12,19,30,.97))!important;
+  border:1px solid var(--t2-line)!important;border-radius:15px!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.2),0 0 24px rgba(0,113,220,.055)!important
+}
+#exploit-status-panel,#payloadsSection{color:var(--t2-white)!important}
+#exploit-main-screen h1,#exploit-main-screen h2,#exploit-main-screen h3{color:#f5f7fb!important}
+#exploit-main-screen p,#exploit-main-screen label{color:#c1ccda}
+#exploit-main-screen button.bg-blue-600,.bg-blue-600{
+  background:linear-gradient(135deg,#1688ff,#1268ca)!important;
+  border:1px solid rgba(99,181,255,.38)!important;color:#fff!important;
+  box-shadow:0 8px 24px rgba(0,90,190,.16)
+}
+#exploit-main-screen button.bg-blue-600:hover,.bg-blue-600:hover{background:#1478df!important}
+#exploit-main-screen button.bg-red-600,.bg-red-600{background:#a83242!important}
+#exploit-main-screen input,#exploit-main-screen select,#exploit-main-screen textarea,
+#initial-screen input,#initial-screen select{
+  background:#0b1422!important;color:#f5f7fb!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:8px!important
+}
+#exploit-main-screen .tabs{background:rgba(13,21,33,.96)!important;border-color:var(--t2-line)!important}
+#exploit-main-screen .tabs button{color:#aebbd0!important}
+#exploit-main-screen .tabs button[aria-selected="true"]{color:#63b5ff!important;border-color:#1688ff!important}
+#exploit-main-screen .tabs button:hover{color:#fff!important}
+#exploit-main-screen .border-gray-700,#exploit-main-screen .border-white\/20{border-color:var(--t2-line)!important}
+#exploit-main-screen .text-white\/70{color:#a4b0c0!important}
+#exploit-main-screen .text-blue-500{color:#63b5ff!important}
+#exploit-main-screen .bg-gray-900{background:transparent!important}
+#exploit-main-screen .bg-gray-700{background:#1a2636!important}
+#exploit-main-screen .bg-gray-800{background:linear-gradient(145deg,#151e2c,#101722)!important}
+#exploit-main-screen .rounded-lg{border-radius:12px!important}
+#exploit-main-screen .shadow-xl{box-shadow:0 18px 48px rgba(0,0,0,.22)!important}
+#initial-screen .text-white\/70{color:#a4b0c0!important}
+#initial-screen .text-white{color:#f5f7fb!important}
+#initial-screen .bg-gray-900{background:transparent!important}
+#initial-screen .bg-gray-800{background:rgba(17,23,34,.88)!important}
+#initial-screen .rounded-lg{border-radius:11px!important}
+#initial-screen button#pslogo{background:transparent!important}
+#initial-screen #click-to-start-text{color:#b9c7d8!important}
+#internetStatus{filter:drop-shadow(0 0 8px currentColor)}
+/* Cache and standalone exploit screens */
+body:has(#cacheFrame),body:has(#progressFill){background:radial-gradient(ellipse at 50% -15%,#17345a 0%,#0b1422 38%,#070a10 75%)!important}
+#cacheStatus,#fwElement{color:#f5f7fb!important}
+#cacheFrame{border:1px solid rgba(99,181,255,.2)!important;border-radius:12px!important;background:#0b1422!important}
+#progressFill{background:linear-gradient(90deg,#1688ff,#63b5ff)!important}
+button,a{ -webkit-tap-highlight-color:transparent }
+::-webkit-scrollbar-thumb{background:#1688ff!important;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent!important}
+@media(max-width:700px){
+  #exploit-main-screen{padding:8px!important}
+  #exploitContainer{padding:8px!important;gap:10px!important}
+  #exploit-status-panel,#payloadsSection,#choosejb-initial{border-radius:12px!important}
+}
