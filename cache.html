@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<title>E-TECH GAME · Offline Cache</title>
+<style>
+:root{color-scheme:dark;--muted:#9aabc0;--white:#f4f8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#17345a,#0b1422 48%,#070a10);color:var(--white);font:14px/1.6 system-ui,"Segoe UI",Arial,sans-serif}
+main{width:min(560px,100%);padding:clamp(24px,6vw,42px);border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(17,23,34,.88);box-shadow:0 24px 80px #0006;text-align:center}
+.brand{width:min(150px,48vw);max-height:115px;object-fit:contain;display:block;margin:0 auto 8px}
+.gold{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 12px}
+.kicker{font-size:10px;letter-spacing:3px;color:#72baff;font-weight:700}
+h1{font-size:25px;margin:12px 0}
+p{color:var(--muted);line-height:1.7}
+.progress-bar-wrap{height:6px;background:#273346;border-radius:8px;overflow:hidden;margin:24px 0 10px}
+.progress-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#0878ed,#80c8ff);transition:width .18s}
+.cache-subtitle{min-height:1.6em;color:#dce8f7}
+#fwElement{margin-top:15px;color:#72baff;font-size:11px;letter-spacing:1px}
+#cacheFrame{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0}
+footer{margin-top:24px;color:#65748a;font-size:10px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<main>
+<img class="brand" src="assets/branding/etech-logo.png" alt="E-TECH Informatique">
+<img class="gold" src="assets/branding/goldhen-logo.png" alt="GoldHEN">
+<div class="kicker">E-TECH GAME · PLAYSTATION 4</div>
+<h1>تثبيت ملفات التشغيل</h1>
+<p>خلي الصفحة مفتوحة حتى يكمل حفظ ملفات الاستغلال وGoldHEN للاستعمال دون إنترنت.</p>
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+<div class="cache-subtitle" id="cacheStatus">Preparing cache…</div>
+<div id="fwElement"></div>
+<footer>E-TECH GAME · BY E-TECH INFORMATIQUE</footer>
+</main>
+<iframe id="cacheFrame" src="about:blank"></iframe>
+<script src="./includes/js/storage.js"></script>
+<script src="./includes/js/testMode.js"></script>
+<script src="./includes/js/firmware.js"></script>
+<script>
+var fwVersion = getPs4FwVersion();
+var targetPage = getCachePage(fwVersion);
+var statusEl = document.getElementById('cacheStatus');
+var fillEl = document.getElementById('progressFill');
+var frame = document.getElementById('cacheFrame');
+document.getElementById('fwElement').textContent = 'Firmware ' + (fwVersion || 'unknown');
+window.addEventListener('message', function(event) {
+  var data = event.data;
+  if (!data || !data.type) return;
+  if (data.type === 'CACHE_CHECKING') statusEl.textContent = 'Checking for updates…';
+  else if (data.type === 'CACHE_DOWNLOADING') statusEl.textContent = 'Caching exploit files…';
+  else if (data.type === 'CACHE_PROGRESS') {
+    if (data.percent >= 0) {
+      fillEl.style.width = data.percent + '%';
+      statusEl.textContent = 'Installing offline cache… ' + data.percent + '%';
+    } else statusEl.textContent = 'Caching offline files…';
+  } else if (data.type === 'CACHE_COMPLETE' || data.type === 'CACHE_UPDATED' || data.type === 'CACHE_UP_TO_DATE') {
+    fillEl.style.width = '100%';
+    statusEl.textContent = 'Offline cache ready. Returning to E-TECH…';
+    setTimeout(function(){ window.location.replace(mainPage); }, 900);
+  } else if (data.type === 'CACHE_ERROR') {
+    statusEl.textContent = 'Cache error: ' + (data.reason || 'Unknown error');
+  }
+}, false);
+statusEl.textContent = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '…';
+frame.src = targetPage;
+</script>
+</body></html>
