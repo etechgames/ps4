@@ -1,0 +1,17 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;background:#02080d;color:#fff}
+body{min-height:100vh;overflow:hidden;text-align:center;font-family:"Segoe UI",Arial,Helvetica,sans-serif;position:relative;background:radial-gradient(ellipse at center,#071923 0%,#02080d 68%,#010407 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("assets/etech-logo.jpg") center center/min(180vw,1800px) auto no-repeat;opacity:.18}
+.topbar{height:64px;position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,58px);border-bottom:1px solid rgba(0,190,255,.35);background:rgba(0,10,17,.42)}
+.brand{font-size:17px;font-weight:800;letter-spacing:3px}.brand span{color:#16c8ff}
+.mini-tag{font-size:10px;letter-spacing:1.6px;color:#a9dff2;border:1px solid rgba(60,190,240,.28);border-radius:20px;padding:7px 11px;background:rgba(0,130,190,.08)}
+.screen{position:relative;z-index:1;width:min(92%,650px);margin:clamp(48px,10vh,100px) auto 0;padding:0 12px}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#79d9ff;font-weight:700}
+.hen-logo{display:block;width:clamp(100px,17vw,145px);height:auto;max-height:145px;object-fit:contain;margin:28px auto 22px;filter:drop-shadow(0 0 20px rgba(0,180,255,.34))}
+#msgs{font-size:clamp(21px,3.5vw,29px);font-weight:650;line-height:1.35;letter-spacing:.1px;margin:0 auto;color:#f4fbff}
+.hint{margin:12px 0 0;color:#8eaebd;font-size:12px;letter-spacing:.4px}
+.line{height:3px;width:min(270px,65%);margin:30px auto 0;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.line i{display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#0878ed,#39c8ff);animation:loading 1.5s ease-in-out infinite}
+@keyframes loading{0%{transform:translateX(-130%)}100%{transform:translateX(360%)}}
+.foot-mark{margin-top:40px;font-size:9px;letter-spacing:2px;color:#617d8a}.foot-mark b{color:#18bce9}
+@media(max-width:600px){.topbar{height:56px}.brand{font-size:14px}.mini-tag{font-size:9px}.screen{margin-top:clamp(55px,12vh,90px)}body:before{background-size:110vw auto;opacity:.15}.hen-logo{margin-top:24px}}

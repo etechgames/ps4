@@ -3,6 +3,7 @@ CACHE MANIFEST
 CACHE:
 GoldHEN.svg
 style.css
+assets/etech-logo.jpg
 goldhen_2.4b19.3.bin
 index.html
 wobkot\kernel.js
@@ -13,7 +14,6 @@ wobkot\thread.js
 wobkot\userland.js
 wobkot\worker.js
 wobkot\ps4\afterglow.js
-assrts\etech-logo.svg
 wobkot\ps4\impl.js
 
 NETWORK:
