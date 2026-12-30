@@ -50,19 +50,28 @@ footer{text-align:center;padding:13px;color:#82c8e9;font-size:9px;letter-spacing
   </section>
   <div class="section"><strong>اختيار إصدار النظام</strong><span>FIRMWARE SELECT</span></div>
   <div class="cards">
-    <a class="card" href="ps4-9.00-14.02/index.html">
-      <span class="tag">GOLDHEN HOST</span>
-      <h2>5.05 · 7.00 – 14.02</h2>
-      <p>الإصدارات من 5.05 حتى 14.02</p>
-      <span class="go"><span>فتح صفحة التفعيل</span><span>←</span></span>
-    </a>
-    <a class="card" href="ps4-14.05/index.html">
-      <span class="tag">SEPARATE HOST</span>
-      <h2>14.05</h2>
-      <p>إصدار 14.05 تجريبي</p>
-      <span class="go"><span>فتح صفحة التفعيل</span><span>←</span></span>
+    <a class="card" id="start-card" href="ps4-9.00-14.02/index.html">
+      <span class="tag">GOLDHEN HOST · START</span>
+      <h2>PS4 · 5.05 – 14.05</h2>
+      <p>اضغط للبدء وتشغيل صفحة التفعيل المناسبة لإصدار جهازك.</p>
+      <span class="go"><span>اضغط للبدء · START</span><span>←</span></span>
     </a>
   </div>
+  <script>
+  (function () {
+    var ua = navigator.userAgent || "";
+    var m = ua.match(/PlayStation 4[ /]([0-9.]+)/i);
+    if (!m) return;
+    var fw = parseFloat(m[1]);
+    var card = document.getElementById("start-card");
+    if (!card || !isFinite(fw)) return;
+    if (fw >= 14.05 && fw < 14.06) {
+      card.href = "ps4-14.05/index.html";
+    } else {
+      card.href = "ps4-9.00-14.02/index.html";
+    }
+  })();
+  </script>
 </main>
 <footer>E-TECH GAME · E-TECH INFORMATIQUE</footer>
 </div>

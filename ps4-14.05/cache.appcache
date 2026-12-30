@@ -3,6 +3,8 @@ CACHE MANIFEST
 # Version 2026-12-28-02
 
 CACHE:
+assets/etech-logo.png
+assets/goldhen-logo.png
 ./
 ./index.html
 ./cache.html
