@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;width:100%;background:#02080d;color:#f5f9fc}
 body{position:relative;min-height:100vh;overflow-x:hidden;text-align:center;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at center,#071923 0%,#02080d 68%,#010407 100%)}
-body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("assets/etech-logo.jpg") center center/min(110vw,1100px) auto no-repeat;opacity:.16}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("assets/etech-logo.svg") center center/min(110vw,1100px) auto no-repeat;opacity:.16}
 .site-header{position:relative;z-index:2;min-height:64px;padding:17px 20px 14px;border-bottom:1px solid rgba(0,190,255,.35);background:rgba(0,10,17,.42)}
 .site-header h1{margin:0;font-size:clamp(18px,3vw,25px);font-weight:800;letter-spacing:3px;color:#fff;text-shadow:0 0 18px rgba(0,190,255,.25)}
 .site-header h1 span{color:#16c8ff}
