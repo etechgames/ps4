@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17">
+<title>E-TECH GAME | PS4 GoldHEN Host</title>
+<style>
+:root{color-scheme:dark;--bg:#070b13;--panel:#101a2a;--line:#1c3551;--blue:#168cff;--muted:#9aabc0;--white:#f4f8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#173b66 0%,#0b1728 34%,#070b13 75%);color:var(--white);font:15px/1.6 system-ui,"Segoe UI",Arial,sans-serif;display:flex;flex-direction:column}
+header{height:78px;padding:10px clamp(16px,5vw,64px);display:flex;align-items:center;gap:13px;border-bottom:1px solid #1b3550;background:#060b13d9}
+header img{width:54px;height:54px;object-fit:contain}
+.brand{display:flex;flex-direction:column;line-height:1.3}.brand b{font-size:14px;letter-spacing:2px}.brand span{font-size:10px;letter-spacing:2.4px;color:#64bdff}
+main{width:min(760px,calc(100% - 30px));margin:clamp(30px,7vh,70px) auto 38px;flex:1}
+.hero{text-align:center}.hero img{width:min(190px,45vw);max-height:155px;object-fit:contain;filter:drop-shadow(0 0 20px #087fe833)}
+.kicker{margin:13px 0 4px;color:#67bdff;font-size:11px;font-weight:700;letter-spacing:3px}
+h1{margin:4px 0 8px;font-size:clamp(28px,5vw,43px);letter-spacing:1px}
+.sub{margin:0 auto;color:var(--muted);max-width:530px;font-size:14px}
+.section{margin:36px 0 13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.section strong{font-size:12px;letter-spacing:1px}.section span{font-size:11px;color:#8093aa}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+.card{display:flex;flex-direction:column;min-height:185px;padding:21px;text-decoration:none;color:inherit;border:1px solid #244362;border-radius:15px;background:linear-gradient(145deg,#122a45e8,#0b1422f2);transition:.18s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#299dff;box-shadow:0 12px 34px #0079d522;outline:none}
+.tag{align-self:flex-start;padding:4px 9px;border-radius:6px;background:#168cff20;color:#8acbff;font-size:10px;font-weight:700;letter-spacing:1px}
+.card h2{font-size:22px;margin:15px 0 4px;direction:ltr;text-align:right}
+.card p{font-size:12px;color:#a6b7ca;margin:0 0 18px}
+.go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:13px;border-top:1px solid #ffffff14;color:#72c2ff;font-size:12px;font-weight:700}
+footer{text-align:center;padding:18px;color:#71869e;font-size:10px;letter-spacing:1.4px}
+@media(max-width:590px){header{height:68px}.cards{grid-template-columns:1fr}.card{min-height:155px}main{margin-top:28px}.section{margin-top:27px}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/branding/etech-logo.png" alt="E-TECH Informatique">
+  <div class="brand"><b>E-TECH GAME</b><span>BY E-TECH INFORMATIQUE</span></div>
+</header>
+<main>
+  <section class="hero">
+    <img src="assets/branding/goldhen-logo.png" alt="GoldHEN">
+    <div class="kicker">PLAYSTATION 4 · GOLDHEN HOST</div>
+    <h1>E-TECH GAME</h1>
+    <p class="sub">اضغط START للانتقال إلى صفحة التشغيل المناسبة لإصدار جهاز PS4.</p>
+  </section>
+  <div class="section"><strong>اختيار إصدار النظام</strong><span>FIRMWARE SELECT</span></div>
+  <div class="cards">
+    <a class="card" href="host.html" id="start-card">
+      <span class="tag">GOLDHEN HOST · START</span>
+      <h2>PS4 · 5.05 – 14.05</h2>
+      <p>اضغط للبدء. يتم اختيار سلسلة التشغيل حسب إصدار جهازك.</p>
+      <span class="go"><span>اضغط للبدء · START</span><span>←</span></span>
+    </a>
+  </div>
+</main>
+<footer>E-TECH GAME · E-TECH INFORMATIQUE</footer>
+</body>
+</html>
